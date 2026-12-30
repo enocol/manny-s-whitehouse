@@ -1,0 +1,22 @@
+{
+  "name": "mannys-whitehouse",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Showcase & booking-request website for a self-contained house in Upstation, Bamenda, Cameroon.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "react": "^18.3.1",
+    "react-day-picker": "^9.4.0",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7"
+  }
+}
