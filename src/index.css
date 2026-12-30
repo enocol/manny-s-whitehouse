@@ -399,6 +399,33 @@ a:hover {
   color: var(--terracotta-dark);
 }
 
+/* Mobile: show the key stats right after the tagline (before the description
+   and the action buttons). Reordered with flexbox; the desktop media query
+   below resets .hero__text to block flow, restoring the source order. */
+.hero__text {
+  display: flex;
+  flex-direction: column;
+}
+.hero__eyebrow {
+  order: 1;
+}
+.hero__title {
+  order: 2;
+}
+.hero__tagline {
+  order: 3;
+}
+.hero__stats {
+  order: 4;
+  margin-bottom: 22px;
+}
+.hero__desc {
+  order: 5;
+}
+.hero__actions {
+  order: 6;
+}
+
 .hero__media {
   position: relative;
 }
@@ -430,9 +457,14 @@ a:hover {
     grid-template-columns: 1.05fr 1fr;
     gap: 48px;
   }
+  /* Desktop: restore the normal source order (stats at the bottom). */
+  .hero__text {
+    display: block;
+  }
   .hero__stats {
     grid-template-columns: repeat(3, 1fr);
     max-width: none;
+    margin-bottom: 0;
   }
   .hero__stats li {
     align-items: flex-start;

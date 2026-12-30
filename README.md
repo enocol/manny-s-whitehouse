@@ -34,6 +34,9 @@ npm run preview   # preview the production build locally
 **Deploying:** run `npm run build` and host the contents of `/dist` on any static
 host (Netlify, Vercel, GitHub Pages, Firebase Hosting, etc.). No server required.
 
+A `netlify.toml` is included, so on **Netlify** you can just connect this repo and
+deploy with no extra setup — it builds with `npm run build` and publishes `dist/`.
+
 ---
 
 ## Where to change things
