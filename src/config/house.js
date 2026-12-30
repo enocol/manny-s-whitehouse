@@ -31,10 +31,12 @@ export const house = {
 
   details: {
     type: 'Entire self-contained house',
-    guests: 8, // maximum number of guests
-    bedrooms: 4,
-    beds: 4,
+    guests: 10, // maximum number of guests
+    bedrooms: 5,
+    beds: 5,
     bathrooms: 3,
+    livingRooms: 2,
+    gym: 1,
   },
 
   // ---------------------------------------------------------------------------

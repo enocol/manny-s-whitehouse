@@ -35,10 +35,22 @@ export default function Hero() {
               <strong>{details.bedrooms}</strong>
               <span>bedrooms</span>
             </li>
+            {details.livingRooms ? (
+              <li>
+                <strong>{details.livingRooms}</strong>
+                <span>living room{details.livingRooms > 1 ? 's' : ''}</span>
+              </li>
+            ) : null}
             <li>
               <strong>{details.bathrooms}</strong>
               <span>bathroom{details.bathrooms > 1 ? 's' : ''}</span>
             </li>
+            {details.gym ? (
+              <li>
+                <strong>{details.gym}</strong>
+                <span>gym{details.gym > 1 ? 's' : ''}</span>
+              </li>
+            ) : null}
             <li className="hero__stats-price">
               <strong>
                 {pricing.pricePerNight == null
