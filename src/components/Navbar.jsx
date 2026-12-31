@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import house from '../config/house.js'
 
 const links = [
-  { href: '#gallery', label: 'Photos' },
-  { href: '#amenities', label: 'Amenities' },
-  { href: '#about', label: 'About' },
-  { href: '#location', label: 'Location' },
+  { to: '/', label: 'Home', end: true },
+  { to: '/photos', label: 'Photos' },
+  { to: '/amenities', label: 'Amenities' },
+  { to: '/about', label: 'About' },
+  { to: '/location', label: 'Location' },
 ]
 
 export default function Navbar() {
@@ -24,20 +26,26 @@ export default function Navbar() {
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="nav__inner container">
-        <a href="#top" className="nav__brand" onClick={close}>
+        <Link to="/" className="nav__brand" onClick={close}>
           <span className="nav__brand-mark" aria-hidden="true">🏠</span>
           <span className="nav__brand-text">{house.name}</span>
-        </a>
+        </Link>
 
         <nav className={`nav__links ${open ? 'is-open' : ''}`} aria-label="Primary">
           {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={close}>
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.end}
+              onClick={close}
+              className={({ isActive }) => (isActive ? 'is-active' : undefined)}
+            >
               {l.label}
-            </a>
+            </NavLink>
           ))}
-          <a href="#booking" className="btn btn--primary nav__cta" onClick={close}>
+          <Link to="/book" className="btn btn--primary nav__cta" onClick={close}>
             Book a stay
-          </a>
+          </Link>
         </nav>
 
         <button

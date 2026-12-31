@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import house from '../config/house.js'
 
 export default function Footer() {
@@ -13,6 +14,17 @@ export default function Footer() {
             <span aria-hidden="true">🏠</span> {house.name}
           </h3>
           <p>{house.tagline}</p>
+        </div>
+
+        <div className="footer__nav">
+          <h4>Explore</h4>
+          <ul>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/photos">Photos</Link></li>
+            <li><Link to="/amenities">Amenities</Link></li>
+            <li><Link to="/about">About</Link></li>
+            <li><Link to="/location">Location</Link></li>
+          </ul>
         </div>
 
         <div className="footer__contact">
@@ -38,9 +50,9 @@ export default function Footer() {
         </div>
 
         <div className="footer__cta">
-          <a href="#booking" className="btn btn--primary">
+          <Link to="/book" className="btn btn--primary">
             Book your stay
-          </a>
+          </Link>
         </div>
       </div>
 

@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom'
 import house from '../config/house.js'
 import { formatMoney } from '../utils/dates.js'
-import Photo from './Photo.jsx'
+import Photo from '../components/Photo.jsx'
 
 export default function Hero() {
   const { pricing, details } = house
@@ -9,7 +10,7 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="container hero__inner">
-        <div className="hero__text">
+        <div className="hero__text reveal">
           <p className="hero__eyebrow">
             <span aria-hidden="true">📍</span> {house.location.area}
           </p>
@@ -18,12 +19,12 @@ export default function Hero() {
           <p className="hero__desc">{house.shortDescription}</p>
 
           <div className="hero__actions">
-            <a href="#booking" className="btn btn--primary btn--lg">
+            <Link to="/book" className="btn btn--primary btn--lg">
               Check availability &amp; book
-            </a>
-            <a href="#gallery" className="btn btn--ghost btn--lg">
+            </Link>
+            <Link to="/photos" className="btn btn--ghost btn--lg">
               View photos
-            </a>
+            </Link>
           </div>
 
           <ul className="hero__stats">
@@ -62,7 +63,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className="hero__media">
+        <div className="hero__media reveal" style={{ '--reveal-delay': '140ms' }}>
           <Photo
             src={heroImage.src}
             alt={heroImage.alt}

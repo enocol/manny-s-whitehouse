@@ -1,22 +1,23 @@
+import { Link } from 'react-router-dom'
 import house from '../config/house.js'
 
 export default function About() {
   return (
     <section className="section about" id="about">
       <div className="container about__inner">
-        <div className="about__text">
+        <div className="about__text reveal">
           <h2 className="section__title">About the house</h2>
           {house.description.map((para, i) => (
             <p key={i} className="about__para">
               {para}
             </p>
           ))}
-          <a href="#booking" className="btn btn--primary">
+          <Link to="/book" className="btn btn--primary">
             Check availability
-          </a>
+          </Link>
         </div>
 
-        <aside className="about__card">
+        <aside className="about__card reveal" style={{ '--reveal-delay': '120ms' }}>
           <h3>Good to know</h3>
           <ul>
             <li>

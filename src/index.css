@@ -63,6 +63,55 @@ img {
   display: block;
 }
 
+/* sticky footer: keep the footer at the bottom even on short pages */
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site > main {
+  flex: 1 0 auto;
+}
+
+.site > .footer {
+  flex-shrink: 0;
+}
+
+/* -------------------------------------------------------- scroll reveal -- */
+/* Elements tagged `.reveal` start hidden and fade + slide in when they enter
+   the viewport (see hooks/useScrollReveal.js). */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fade only — for elements where a transform would fight their layout
+   (e.g. position: sticky). */
+.reveal--fade {
+  transform: none;
+}
+
+/* Reduced motion: keep a gentle opacity cross-fade, but no sliding movement
+   or stagger (movement is the part that affects motion-sensitive visitors). */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transform: none !important;
+    transition: opacity 0.6s ease !important;
+    transition-delay: 0s !important;
+  }
+}
+
 h1,
 h2,
 h3,
@@ -243,6 +292,19 @@ a:hover {
 .nav__links a:hover {
   color: var(--green-700);
   text-decoration: none;
+}
+
+.nav__links a.is-active {
+  color: var(--green-700);
+}
+
+.nav__links a.is-active::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin-top: 3px;
+  border-radius: 2px;
+  background: var(--green-700);
 }
 
 .nav__cta {
@@ -1336,7 +1398,8 @@ a:hover {
   margin: 0;
 }
 
-.footer__contact ul {
+.footer__contact ul,
+.footer__nav ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1344,7 +1407,16 @@ a:hover {
   gap: 10px;
 }
 
-.footer__contact a {
+.footer__contact a,
+.footer__nav a {
+  color: #fff;
+}
+
+.footer__nav a {
+  color: #dfeae4;
+}
+
+.footer__nav a:hover {
   color: #fff;
 }
 
@@ -1356,9 +1428,34 @@ a:hover {
 
 @media (min-width: 760px) {
   .footer__inner {
-    grid-template-columns: 1.4fr 1fr auto;
-    align-items: center;
+    grid-template-columns: 1.6fr auto 1fr auto;
+    align-items: start;
   }
+
+  .footer__cta {
+    align-self: center;
+  }
+}
+
+/* -------------------------------------------------------------- notfound -- */
+.notfound__inner {
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.notfound__code {
+  font-size: clamp(64px, 16vw, 128px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--green-100, #cfe3d9);
+  margin: 0;
+}
+
+.notfound__text {
+  color: var(--muted, #5b6b63);
+  margin-bottom: 24px;
 }
 
 /* reduce motion */

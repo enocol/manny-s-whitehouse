@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import house from '../config/house.js'
-import Photo from './Photo.jsx'
+import Photo from '../components/Photo.jsx'
 
 export default function Gallery() {
   const [active, setActive] = useState(null) // index of image open in lightbox
@@ -26,7 +26,7 @@ export default function Gallery() {
   return (
     <section className="section gallery" id="gallery">
       <div className="container">
-        <div className="section__head">
+        <div className="section__head reveal">
           <h2 className="section__title">Take a look around</h2>
           <p className="section__subtitle">
             A look inside and around the house — tap any photo to see it larger.
@@ -38,7 +38,8 @@ export default function Gallery() {
             <button
               key={img.id}
               type="button"
-              className={`gallery__item ${i === 0 ? 'gallery__item--big' : ''}`}
+              className={`gallery__item reveal ${i === 0 ? 'gallery__item--big' : ''}`}
+              style={{ '--reveal-delay': `${(i % 3) * 90}ms` }}
               onClick={() => setActive(i)}
               aria-label={`Open ${img.caption || img.alt || 'photo'}`}
             >

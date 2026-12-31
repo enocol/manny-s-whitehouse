@@ -7,10 +7,10 @@ import {
   formatShort,
   fromISODate,
 } from '../utils/dates.js'
-import BookingCalendar from './BookingCalendar.jsx'
-import GuestForm from './GuestForm.jsx'
-import PaymentOptions from './PaymentOptions.jsx'
-import BookingConfirmation from './BookingConfirmation.jsx'
+import BookingCalendar from '../components/BookingCalendar.jsx'
+import GuestForm from '../components/GuestForm.jsx'
+import PaymentOptions from '../components/PaymentOptions.jsx'
+import BookingConfirmation from '../components/BookingConfirmation.jsx'
 
 const STEPS = ['dates', 'details', 'payment']
 const STEP_LABELS = { dates: 'Dates', details: 'Your details', payment: 'Payment' }
@@ -148,7 +148,7 @@ export default function Booking() {
   return (
     <section className="section booking" id="booking" ref={sectionRef}>
       <div className="container">
-        <div className="section__head">
+        <div className="section__head reveal">
           <h2 className="section__title">Check availability &amp; book</h2>
           <p className="section__subtitle">
             Pick your dates, share your details, and choose how to pay.
@@ -157,7 +157,7 @@ export default function Booking() {
 
         <div className="booking__layout">
           {/* ------------------------------ main panel ------------------------------ */}
-          <div className="booking__main card">
+          <div className="booking__main card reveal">
             {confirmed ? (
               <BookingConfirmation booking={confirmed} onReset={reset} />
             ) : (
@@ -232,7 +232,11 @@ export default function Booking() {
           </div>
 
           {/* ------------------------------ summary ------------------------------ */}
-          <aside className="booking__summary card" aria-label="Price summary">
+          <aside
+            className="booking__summary card reveal reveal--fade"
+            style={{ '--reveal-delay': '120ms' }}
+            aria-label="Price summary"
+          >
             <h3 className="summary__title">
               {pricing.pricePerNight == null
                 ? 'Price on request'
