@@ -331,6 +331,22 @@ a:hover {
   margin: 0 auto;
   background: var(--green-900);
   border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* Hamburger morphs into an X when the menu is open. The bars sit 5px apart with
+   2px height, so their centres are 7px apart — translate the outer two to the
+   middle, then rotate them to cross; fade the middle bar out. */
+.nav__toggle[aria-expanded='true'] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav__toggle[aria-expanded='true'] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__toggle[aria-expanded='true'] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* mobile nav */
@@ -692,7 +708,7 @@ a:hover {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -700,6 +716,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0; /* allow the label to wrap instead of forcing the column wider */
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
@@ -714,13 +731,13 @@ a:hover {
 
 @media (min-width: 620px) {
   .amenities__grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 920px) {
   .amenities__grid {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -779,11 +796,13 @@ a:hover {
 
 .booking__main {
   padding: 20px;
+  min-width: 0; /* let the grid item shrink instead of forcing overflow */
 }
 
 .booking__summary {
   padding: 22px;
   align-self: start;
+  min-width: 0;
 }
 
 @media (min-width: 940px) {
@@ -906,10 +925,13 @@ a:hover {
 .rdp-root {
   --rdp-accent-color: var(--green-700);
   --rdp-accent-background-color: var(--green-100);
-  --rdp-day-width: 40px;
-  --rdp-day-height: 40px;
-  --rdp-day_button-width: 40px;
-  --rdp-day_button-height: 40px;
+  /* Fluid cell size so the 7-column grid always fits, even on narrow phones
+     (prevents horizontal scroll); capped at 44px on wider screens. */
+  --rdp-cell-size: min(44px, calc((100vw - 96px) / 7));
+  --rdp-day-width: var(--rdp-cell-size);
+  --rdp-day-height: var(--rdp-cell-size);
+  --rdp-day_button-width: var(--rdp-cell-size);
+  --rdp-day_button-height: var(--rdp-cell-size);
   --rdp-day_button-border-radius: 11px;
   --rdp-selected-border: none;
   --rdp-today-color: var(--terracotta-dark);
@@ -992,15 +1014,6 @@ a:hover {
 .swatch--booked {
   background: #fbe9e2;
   border: 1.5px solid var(--terracotta);
-}
-
-@media (min-width: 400px) {
-  .rdp-root {
-    --rdp-day-width: 44px;
-    --rdp-day-height: 44px;
-    --rdp-day_button-width: 44px;
-    --rdp-day_button-height: 44px;
-  }
 }
 
 /* forms */

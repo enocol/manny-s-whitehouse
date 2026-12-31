@@ -23,8 +23,9 @@ export default function Amenities() {
         <div className="section__head reveal">
           <h2 className="section__title">What this place offers</h2>
           <p className="section__subtitle">
-            {details.type} · up to {details.guests} guests · {details.bedrooms} bedrooms ·{' '}
-            {details.beds} beds · {details.bathrooms} bathroom
+            {details.type} · up to {details.guests} guests ·{' '}
+            {details.bedrooms} {details.ensuite ? 'en-suite ' : ''}bedrooms ·{' '}
+            {details.beds} beds · {details.extraToilets} extra toilets
           </p>
         </div>
 

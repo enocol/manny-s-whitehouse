@@ -34,7 +34,10 @@ export default function Hero() {
             </li>
             <li>
               <strong>{details.bedrooms}</strong>
-              <span>bedrooms</span>
+              <span>
+                {details.ensuite ? 'en-suite ' : ''}bedroom
+                {details.bedrooms > 1 ? 's' : ''}
+              </span>
             </li>
             {details.livingRooms ? (
               <li>
@@ -42,10 +45,12 @@ export default function Hero() {
                 <span>living room{details.livingRooms > 1 ? 's' : ''}</span>
               </li>
             ) : null}
-            <li>
-              <strong>{details.bathrooms}</strong>
-              <span>bathroom{details.bathrooms > 1 ? 's' : ''}</span>
-            </li>
+            {details.extraToilets ? (
+              <li>
+                <strong>{details.extraToilets}</strong>
+                <span>extra toilet{details.extraToilets > 1 ? 's' : ''}</span>
+              </li>
+            ) : null}
             {details.gym ? (
               <li>
                 <strong>{details.gym}</strong>

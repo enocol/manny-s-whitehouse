@@ -34,7 +34,9 @@ export const house = {
     guests: 10, // maximum number of guests
     bedrooms: 5,
     beds: 5,
-    bathrooms: 3,
+    ensuite: true, // every bedroom has its own en-suite bathroom
+    bathrooms: 5, // en-suite bathrooms (one per bedroom)
+    extraToilets: 3, // additional guest toilets, on top of the en-suite baths
     livingRooms: 2,
     gym: 1,
   },
@@ -71,7 +73,7 @@ export const house = {
     { icon: 'water', label: 'Running water' },
     { icon: 'power', label: 'Electricity' },
     { icon: 'kitchen', label: 'Private kitchen' },
-    { icon: 'bath', label: 'Private bathroom' },
+    { icon: 'bath', label: 'En-suite bathrooms + extra toilets' },
     { icon: 'bed', label: 'Furnished bedrooms' },
     { icon: 'parking', label: 'Parking space' },
     { icon: 'security', label: 'Secure compound' },
