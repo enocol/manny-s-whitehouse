@@ -72,6 +72,10 @@ img {
 
 .site > main {
   flex: 1 0 auto;
+  /* Contain the side-slide reveals so they never create a horizontal scrollbar.
+     `clip` clips without a scroll container, so the sticky navbar/summary and
+     page scrolling are unaffected. */
+  overflow-x: clip;
 }
 
 .site > .footer {
@@ -83,17 +87,22 @@ img {
    the viewport (see hooks/useScrollReveal.js). */
 .reveal {
   opacity: 0;
-  transform: translateY(26px);
+  transform: translateY(48px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity 0.55s ease,
+    transform 0.8s cubic-bezier(0.2, 0.85, 0.3, 1.08);
   transition-delay: var(--reveal-delay, 0s);
   will-change: opacity, transform;
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+/* Directional entrances: content slides in from the sides and settles into
+   place (the easing above overshoots slightly for a "fall into place" feel). */
+.reveal--left {
+  transform: translate(-80px, 24px);
+}
+
+.reveal--right {
+  transform: translate(80px, 24px);
 }
 
 /* Fade only — for elements where a transform would fight their layout
@@ -102,15 +111,13 @@ img {
   transform: none;
 }
 
-/* Reduced motion: keep a gentle opacity cross-fade, but no sliding movement
-   or stagger (movement is the part that affects motion-sensitive visitors). */
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    transform: none !important;
-    transition: opacity 0.6s ease !important;
-    transition-delay: 0s !important;
-  }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
+
+/* Note: by the owner's explicit request, the reveal slide-in plays for
+   everyone — it is intentionally NOT reduced under prefers-reduced-motion. */
 
 h1,
 h2,

@@ -6,7 +6,7 @@ export default function Location() {
   return (
     <section className="section section--tint location" id="location">
       <div className="container">
-        <div className="section__head reveal">
+        <div className="section__head reveal reveal--left">
           <h2 className="section__title">Where you'll be</h2>
           <p className="section__subtitle">
             {location.area} · {location.region}
@@ -14,7 +14,7 @@ export default function Location() {
         </div>
 
         <div className="location__inner">
-          <div className="location__map reveal">
+          <div className="location__map reveal reveal--left">
             {location.mapUrl ? (
               <iframe
                 title="Map"
@@ -36,7 +36,7 @@ export default function Location() {
             )}
           </div>
 
-          <div className="location__note reveal" style={{ '--reveal-delay': '120ms' }}>
+          <div className="location__note reveal reveal--right" style={{ '--reveal-delay': '120ms' }}>
             <h3>The neighbourhood</h3>
             <p>{location.note}</p>
             <p className="location__pending">

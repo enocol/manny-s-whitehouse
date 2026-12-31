@@ -10,7 +10,7 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="container hero__inner">
-        <div className="hero__text reveal">
+        <div className="hero__text reveal reveal--left">
           <p className="hero__eyebrow">
             <span aria-hidden="true">📍</span> {house.location.area}
           </p>
@@ -68,7 +68,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className="hero__media reveal" style={{ '--reveal-delay': '140ms' }}>
+        <div className="hero__media reveal reveal--right" style={{ '--reveal-delay': '140ms' }}>
           <Photo
             src={heroImage.src}
             alt={heroImage.alt}

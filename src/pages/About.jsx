@@ -5,7 +5,7 @@ export default function About() {
   return (
     <section className="section about" id="about">
       <div className="container about__inner">
-        <div className="about__text reveal">
+        <div className="about__text reveal reveal--left">
           <h2 className="section__title">About the house</h2>
           {house.description.map((para, i) => (
             <p key={i} className="about__para">
@@ -17,7 +17,7 @@ export default function About() {
           </Link>
         </div>
 
-        <aside className="about__card reveal" style={{ '--reveal-delay': '120ms' }}>
+        <aside className="about__card reveal reveal--right" style={{ '--reveal-delay': '120ms' }}>
           <h3>Good to know</h3>
           <ul>
             <li>

@@ -26,7 +26,7 @@ export default function Gallery() {
   return (
     <section className="section gallery" id="gallery">
       <div className="container">
-        <div className="section__head reveal">
+        <div className="section__head reveal reveal--left">
           <h2 className="section__title">Take a look around</h2>
           <p className="section__subtitle">
             A look inside and around the house — tap any photo to see it larger.
@@ -38,7 +38,9 @@ export default function Gallery() {
             <button
               key={img.id}
               type="button"
-              className={`gallery__item reveal ${i === 0 ? 'gallery__item--big' : ''}`}
+              className={`gallery__item reveal ${
+                i % 2 === 0 ? 'reveal--left' : 'reveal--right'
+              } ${i === 0 ? 'gallery__item--big' : ''}`}
               style={{ '--reveal-delay': `${(i % 3) * 90}ms` }}
               onClick={() => setActive(i)}
               aria-label={`Open ${img.caption || img.alt || 'photo'}`}

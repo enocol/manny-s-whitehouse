@@ -148,7 +148,7 @@ export default function Booking() {
   return (
     <section className="section booking" id="booking" ref={sectionRef}>
       <div className="container">
-        <div className="section__head reveal">
+        <div className="section__head reveal reveal--left">
           <h2 className="section__title">Check availability &amp; book</h2>
           <p className="section__subtitle">
             Pick your dates, share your details, and choose how to pay.
@@ -157,7 +157,7 @@ export default function Booking() {
 
         <div className="booking__layout">
           {/* ------------------------------ main panel ------------------------------ */}
-          <div className="booking__main card reveal">
+          <div className="booking__main card reveal reveal--left">
             {confirmed ? (
               <BookingConfirmation booking={confirmed} onReset={reset} />
             ) : (

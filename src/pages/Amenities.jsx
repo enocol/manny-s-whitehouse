@@ -20,7 +20,7 @@ export default function Amenities() {
   return (
     <section className="section section--tint amenities" id="amenities">
       <div className="container">
-        <div className="section__head reveal">
+        <div className="section__head reveal reveal--left">
           <h2 className="section__title">What this place offers</h2>
           <p className="section__subtitle">
             {details.type} · up to {details.guests} guests ·{' '}
@@ -33,7 +33,9 @@ export default function Amenities() {
           {amenities.map((a, i) => (
             <li
               key={a.label}
-              className="amenities__item reveal"
+              className={`amenities__item reveal ${
+                i % 2 === 0 ? 'reveal--left' : 'reveal--right'
+              }`}
               style={{ '--reveal-delay': `${(i % 3) * 80}ms` }}
             >
               <span className="amenities__icon" aria-hidden="true">

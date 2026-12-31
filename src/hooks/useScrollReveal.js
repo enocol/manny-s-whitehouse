@@ -10,9 +10,8 @@ import { useLocation } from 'react-router-dom'
  * IntersectionObserver, adding `is-visible` the first time each scrolls into
  * view. Elements already on screen at load animate in right away.
  *
- * Honours `prefers-reduced-motion`: the elements still fade in as they enter
- * view, but the CSS drops the sliding movement for that setting (a gentle
- * opacity cross-fade only). Without IntersectionObserver support, everything is
+ * Note: by the owner's explicit request the animation plays regardless of
+ * `prefers-reduced-motion`. Without IntersectionObserver support, everything is
  * shown immediately with no animation.
  */
 export default function useScrollReveal() {
