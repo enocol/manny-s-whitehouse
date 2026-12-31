@@ -141,6 +141,19 @@ a:hover {
   border-radius: 6px;
 }
 
+/* Suppress accidental double-tap-to-zoom (and the legacy 300ms tap delay) on
+   interactive controls. Pinch-zoom and scrolling are unaffected. */
+a,
+button,
+input,
+textarea,
+select,
+label,
+summary,
+[role='button'] {
+  touch-action: manipulation;
+}
+
 /* ---------------------------------------------------------------- layout -- */
 .container {
   width: 100%;
