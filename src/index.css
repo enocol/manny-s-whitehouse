@@ -769,78 +769,7 @@ summary,
   }
 }
 
-/* lightbox */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(10, 20, 16, 0.86);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-
-.lightbox__stage {
-  width: min(900px, 92vw);
-}
-
-.lightbox__photo {
-  width: 100%;
-  max-height: 78vh;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius);
-  background: #000;
-}
-
-.lightbox__caption {
-  color: #fff;
-  text-align: center;
-  margin: 12px 0 0;
-  font-weight: 600;
-}
-
-.lightbox__close,
-.lightbox__nav {
-  position: absolute;
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  border: none;
-  cursor: pointer;
-  border-radius: 999px;
-  width: 48px;
-  height: 48px;
-  font-size: 1.8rem;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lightbox__close:hover,
-.lightbox__nav:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
-
-.lightbox__close {
-  top: 16px;
-  right: 16px;
-  font-size: 2rem;
-}
-
-.lightbox__nav--prev {
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.lightbox__nav--next {
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-/* ---- full-screen zoom/pan image viewer (hero carousel) ---- */
+/* ---- full-screen zoom/pan image viewer (hero carousel + gallery) ---- */
 .viewer {
   position: fixed;
   inset: 0;
@@ -894,6 +823,38 @@ summary,
 }
 .viewer__close:hover {
   background: rgba(255, 255, 255, 0.3);
+}
+
+.viewer__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.15s ease;
+}
+.viewer__nav:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.viewer__nav svg {
+  width: 24px;
+  height: 24px;
+}
+.viewer__nav--prev {
+  left: 12px;
+}
+.viewer__nav--next {
+  right: 12px;
 }
 
 .viewer__caption {

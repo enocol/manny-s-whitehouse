@@ -1,27 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import house from '../config/house.js'
 import Photo from '../components/Photo.jsx'
+import ImageViewer from '../components/ImageViewer.jsx'
 
 export default function Gallery() {
-  const [active, setActive] = useState(null) // index of image open in lightbox
+  const [active, setActive] = useState(null) // index of image open in the viewer
 
   const images = house.images
-  const hasLightbox = active !== null
-
-  useEffect(() => {
-    if (!hasLightbox) return
-    const onKey = (e) => {
-      if (e.key === 'Escape') setActive(null)
-      if (e.key === 'ArrowRight') setActive((i) => (i + 1) % images.length)
-      if (e.key === 'ArrowLeft') setActive((i) => (i - 1 + images.length) % images.length)
-    }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [hasLightbox, images.length])
+  const count = images.length
 
   return (
     <section className="section gallery" id="gallery">
@@ -51,57 +37,17 @@ export default function Gallery() {
         </div>
       </div>
 
-      {hasLightbox && (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Photo viewer"
-          onClick={() => setActive(null)}
-        >
-          <button
-            type="button"
-            className="lightbox__close"
-            aria-label="Close"
-            onClick={() => setActive(null)}
-          >
-            ×
-          </button>
-          <button
-            type="button"
-            className="lightbox__nav lightbox__nav--prev"
-            aria-label="Previous photo"
-            onClick={(e) => {
-              e.stopPropagation()
-              setActive((i) => (i - 1 + images.length) % images.length)
-            }}
-          >
-            ‹
-          </button>
-          <div className="lightbox__stage" onClick={(e) => e.stopPropagation()}>
-            <Photo
-              src={images[active].src}
-              alt={images[active].alt}
-              caption={images[active].caption}
-              className="lightbox__photo"
-            />
-            <p className="lightbox__caption">
-              {images[active].caption} · {active + 1} / {images.length}
-            </p>
-          </div>
-          <button
-            type="button"
-            className="lightbox__nav lightbox__nav--next"
-            aria-label="Next photo"
-            onClick={(e) => {
-              e.stopPropagation()
-              setActive((i) => (i + 1) % images.length)
-            }}
-          >
-            ›
-          </button>
-        </div>
-      )}
+      {active !== null ? (
+        <ImageViewer
+          src={images[active].src}
+          alt={images[active].alt}
+          caption={images[active].caption}
+          counter={`${active + 1} / ${count}`}
+          onClose={() => setActive(null)}
+          onPrev={() => setActive((i) => (i - 1 + count) % count)}
+          onNext={() => setActive((i) => (i + 1) % count)}
+        />
+      ) : null}
     </section>
   )
 }

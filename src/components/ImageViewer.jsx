@@ -8,7 +8,7 @@ import { createPortal } from 'react-dom'
 const MIN = 1
 const MAX = 5
 
-export default function ImageViewer({ src, alt = '', caption, onClose }) {
+export default function ImageViewer({ src, alt = '', caption, onClose, onPrev, onNext, counter }) {
   const stageRef = useRef(null)
   const imgRef = useRef(null)
   const [view, setViewState] = useState({ s: 1, x: 0, y: 0 })
@@ -67,10 +67,12 @@ export default function ImageViewer({ src, alt = '', caption, onClose }) {
     setView({ s: 1, x: 0, y: 0 })
   }, [src])
 
-  // Esc to close + lock the background from scrolling while open.
+  // Esc to close, arrows to step between photos, + lock background scroll.
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onClose()
+      else if (e.key === 'ArrowRight' && onNext) onNext()
+      else if (e.key === 'ArrowLeft' && onPrev) onPrev()
     }
     document.addEventListener('keydown', onKey)
     const prevOverflow = document.body.style.overflow
@@ -79,7 +81,7 @@ export default function ImageViewer({ src, alt = '', caption, onClose }) {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = prevOverflow
     }
-  }, [onClose])
+  }, [onClose, onPrev, onNext])
 
   // Mouse wheel zoom (native listener so we can preventDefault the page scroll).
   useEffect(() => {
@@ -192,6 +194,31 @@ export default function ImageViewer({ src, alt = '', caption, onClose }) {
         ×
       </button>
 
+      {onPrev && !zoomed ? (
+        <button
+          type="button"
+          className="viewer__nav viewer__nav--prev"
+          aria-label="Previous photo"
+          onClick={onPrev}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+      ) : null}
+      {onNext && !zoomed ? (
+        <button
+          type="button"
+          className="viewer__nav viewer__nav--next"
+          aria-label="Next photo"
+          onClick={onNext}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      ) : null}
+
       <div
         className="viewer__stage"
         ref={stageRef}
@@ -213,7 +240,13 @@ export default function ImageViewer({ src, alt = '', caption, onClose }) {
         />
       </div>
 
-      {caption ? <p className="viewer__caption">{caption}</p> : null}
+      {caption || counter ? (
+        <p className="viewer__caption">
+          {caption}
+          {caption && counter ? ' · ' : ''}
+          {counter}
+        </p>
+      ) : null}
 
       <div className="viewer__zoom" role="group" aria-label="Zoom controls">
         <button type="button" aria-label="Zoom out" onClick={() => zoomFromButton(1 / 1.4)}>

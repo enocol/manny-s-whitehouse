@@ -145,7 +145,10 @@ export default function HeroCarousel({ images, badge }) {
           src={images[viewer].src}
           alt={images[viewer].alt}
           caption={images[viewer].caption}
+          counter={`${viewer + 1} / ${count}`}
           onClose={() => setViewer(null)}
+          onPrev={() => setViewer((i) => (i - 1 + count) % count)}
+          onNext={() => setViewer((i) => (i + 1) % count)}
         />
       ) : null}
     </div>
