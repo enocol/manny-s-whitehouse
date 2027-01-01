@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom'
 import house from '../config/house.js'
 import { formatMoney } from '../utils/dates.js'
-import Photo from '../components/Photo.jsx'
+import HeroCarousel from '../components/HeroCarousel.jsx'
 
 export default function Hero() {
   const { pricing, details } = house
-  const heroImage = house.images[0]
+  // The hero carousel = the main hero image (first gallery photo) followed by
+  // the hero-only photos from config.heroImages (which are NOT in the gallery).
+  const carouselImages = [house.images[0], ...(house.heroImages || [])]
 
   return (
     <section className="hero" id="top">
@@ -69,13 +71,7 @@ export default function Hero() {
         </div>
 
         <div className="hero__media reveal reveal--right" style={{ '--reveal-delay': '140ms' }}>
-          <Photo
-            src={heroImage.src}
-            alt={heroImage.alt}
-            caption={heroImage.caption}
-            className="hero__photo"
-          />
-          <span className="hero__badge">Entire house · just for you</span>
+          <HeroCarousel images={carouselImages} badge="Entire house · just for you" />
         </div>
       </div>
     </section>

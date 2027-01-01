@@ -82,11 +82,25 @@ export const house = {
   ],
 
   // ---------------------------------------------------------------------------
+  //  HERO CAROUSEL  —  the sliding photos at the very top of the home page.
+  //  These show ONLY in the hero, NOT in the Photos gallery below. They appear
+  //  after the main hero image (the first `images` entry), in the order listed
+  //  here. Drop files in /public/images/ and list them here to add more.
+  // ---------------------------------------------------------------------------
+  heroImages: [
+    { id: 'h1', src: '/images/aerial-1.jpg', alt: 'Aerial view of the house roof with solar panels and a rooftop terrace', caption: 'From above' },
+    { id: 'h2', src: '/images/aerial-2.jpg', alt: 'Aerial view of the white house and its balconies', caption: 'The whole house' },
+    { id: 'h3', src: '/images/aerial-3.jpg', alt: 'Aerial view of the house with the surrounding farmland', caption: 'Hilltop setting' },
+    { id: 'h4', src: '/images/aerial-4.jpg', alt: 'Aerial view of the front of the house and its paved driveway', caption: 'Front & driveway' },
+  ],
+
+  // ---------------------------------------------------------------------------
   //  PHOTOS  —  real photos live in /public/images/.
-  //  The FIRST image is used as the big hero photo, and the whole list is the
-  //  gallery (tap-to-enlarge). To add/replace one: drop the file in
-  //  /public/images/ and point `src` at it (e.g. '/images/kitchen.jpg').
-  //  Set a `src` back to null to show a "photo coming soon" placeholder tile.
+  //  The FIRST image is used as the big hero photo (and leads the hero
+  //  carousel), and the whole list is the gallery (tap-to-enlarge). To
+  //  add/replace one: drop the file in /public/images/ and point `src` at it
+  //  (e.g. '/images/kitchen.jpg'). Set a `src` back to null to show a
+  //  "photo coming soon" placeholder tile.
   // ---------------------------------------------------------------------------
   images: [
     { id: 1, src: '/images/front-exterior.jpg', alt: 'Front of the house lit up at night', caption: 'Front view' },
