@@ -49,11 +49,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="footer__cta">
-          <Link to="/book" className="btn btn--primary">
-            Book your stay
-          </Link>
-        </div>
+      
       </div>
 
       <div className="footer__bar">
