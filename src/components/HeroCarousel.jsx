@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Photo from './Photo.jsx'
+import ImageViewer from './ImageViewer.jsx'
 
 // A horizontal-only, swipeable image carousel used for the hero.
 // Each slide takes the exact size/format of the original hero photo
 // (4:3, rounded, shadow — see `.hero__photo` in index.css). It scrolls only
 // left/right: native swipe on touch, prev/next buttons, dots and arrow keys.
+// Tapping a slide opens it full screen (zoom + pan) via ImageViewer.
 export default function HeroCarousel({ images, badge }) {
   const trackRef = useRef(null)
   const [index, setIndex] = useState(0)
+  const [viewer, setViewer] = useState(null) // index shown full screen, or null
   const count = images.length
 
   // Jump to a slide (wraps around at the ends).
@@ -55,8 +58,18 @@ export default function HeroCarousel({ images, badge }) {
     const only = images[0]
     return (
       <div className="hero__media-frame">
-        <Photo src={only?.src} alt={only?.alt} caption={only?.caption} className="hero__photo" />
+        <button
+          type="button"
+          className="carousel__zoom-btn"
+          onClick={() => setViewer(0)}
+          aria-label={`View ${only?.caption || 'photo'} full screen`}
+        >
+          <Photo src={only?.src} alt={only?.alt} caption={only?.caption} className="hero__photo" />
+        </button>
         {badge ? <span className="hero__badge">{badge}</span> : null}
+        {viewer !== null && only ? (
+          <ImageViewer src={only.src} alt={only.alt} caption={only.caption} onClose={() => setViewer(null)} />
+        ) : null}
       </div>
     )
   }
@@ -79,7 +92,14 @@ export default function HeroCarousel({ images, badge }) {
             aria-label={`${i + 1} of ${count}`}
             aria-hidden={i === index ? undefined : true}
           >
-            <Photo src={img.src} alt={img.alt} caption={img.caption} className="hero__photo" />
+            <button
+              type="button"
+              className="carousel__zoom-btn"
+              onClick={() => setViewer(i)}
+              aria-label={`View ${img.caption || 'photo'} full screen`}
+            >
+              <Photo src={img.src} alt={img.alt} caption={img.caption} className="hero__photo" />
+            </button>
           </div>
         ))}
       </div>
@@ -119,6 +139,15 @@ export default function HeroCarousel({ images, badge }) {
       </div>
 
       {badge ? <span className="hero__badge">{badge}</span> : null}
+
+      {viewer !== null ? (
+        <ImageViewer
+          src={images[viewer].src}
+          alt={images[viewer].alt}
+          caption={images[viewer].caption}
+          onClose={() => setViewer(null)}
+        />
+      ) : null}
     </div>
   )
 }
